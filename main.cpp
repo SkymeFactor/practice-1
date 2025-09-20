@@ -3,20 +3,34 @@
 #include <iostream>
 
 struct Correct {
-  char* path;
-  char* word;
+  char* path = nullptr;
+  char* word = nullptr;
 };
 
 void GetArguments(Correct* arguments, int amount_of_args, char** argv) {
-  for (int i = 0; i < amount_of_args; i++) {
-    if (strcmp(argv[i], "--word") == 0 && i != amount_of_args - 1) {
-      arguments->word = argv[i + 1];
+  for (int i = 1; i < amount_of_args; ++i) {
+    if (strcmp(argv[i-1], "--word") == 0) {
+      arguments->word = argv[i];
     }
 
-    if (strcmp(argv[i], "--file") == 0 && i != amount_of_args - 1) {
-      arguments->path = argv[i + 1];
+    if (strcmp(argv[i-1], "--file") == 0) {
+      arguments->path = argv[i];
     }
   }
+}
+
+void FillWordsLetters(bool* word_letters_counter, char* word) {
+
+  int word_index = 0;
+  while (word[word_index] != '\0') {
+    if ('A' <= word[word_index] && word[word_index] <= 'Z') {
+      word_letters_counter[0 + word[word_index] - 'A'] = true;
+    } else if ('a' <= word[word_index] && word[word_index] <= 'z'){
+      word_letters_counter[0 + word[word_index] - 'a' + 26] = true;
+    }
+    word_index++;
+  }
+
 }
 
 int CountWordsWithSameLetters(char* path, char* word) {
@@ -29,37 +43,21 @@ int CountWordsWithSameLetters(char* path, char* word) {
     return -1;
   }
 
-  int word_letters_counter[52] = {0};  // For all letters a-z A-Z
+  bool word_letters_counter[52] = {false};  // For all letters a-z A-Z
 
-  int word_index = 0;
-  while (word[word_index] != '\0') {
-    if (word[word_index] <= 'Z') {
-      word_letters_counter[0 + word[word_index] - 'A'] = 1;
-    } else {
-      word_letters_counter[0 + word[word_index] - 'a' + 26] = 1;
-    }
-    word_index++;
-  }
+  FillWordsLetters(word_letters_counter, word);
 
-  char read_word[33];
+  char new_word[33] = {};
 
-  while (file >> read_word) {
-    int read_word_letters_counter[52] = {0};
-    int read_word_index = 0;
+  while (file >> new_word) {
+    bool new_word_letters_counter[52] = {false};
 
-    while (read_word[read_word_index] != '\0') {
-      if (read_word[read_word_index] <= 'Z') {
-        read_word_letters_counter[0 + read_word[read_word_index] - 'A'] = 1;
-      } else {
-        read_word_letters_counter[0 + read_word[read_word_index] - 'a' + 26] = 1;
-      }
-      read_word_index++;
-    }
+    FillWordsLetters(new_word_letters_counter, new_word);
 
     // Check if word letters is a subset of read_word
     bool is_subset = true;
     for (int i = 0; i < 52; i++) {
-      if (read_word_letters_counter[i] < word_letters_counter[i]) {
+      if (!new_word_letters_counter[i] && word_letters_counter[i]) {
         is_subset = false;
         break;
       }
@@ -76,12 +74,10 @@ int CountWordsWithSameLetters(char* path, char* word) {
 
 int main(int argc, char** argv) {
   Correct arguments;
-  arguments.path = "";
-  arguments.word = "";
 
   GetArguments(&arguments, argc, argv);
 
-  if (strcmp(arguments.path, "") == 0 || strcmp(arguments.word, "") == 0) {
+  if (arguments.path == nullptr || arguments.word == nullptr) {
     std::cerr << "Invalid input" << std::endl;
     return 1;
   }
