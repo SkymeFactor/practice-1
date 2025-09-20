@@ -41,10 +41,10 @@ int CountWordsWithSameLetters(char* path, char* word){
   int word_index = 0;
 
   while (word[word_index] != '\0'){
-    if (word[word_index] <= 'z') {
-      word_letters_counter[0 + word[word_index]-'a'] = 1;
+    if (word[word_index] <= 'Z') {
+      word_letters_counter[0 + word[word_index]-'A'] = 1;
     } else {
-      word_letters_counter[0 + word[word_index] - 'A' + 26] = 1; 
+      word_letters_counter[0 + word[word_index] - 'a' + 26] = 1; 
     }
     word_index++;
   }
@@ -57,10 +57,11 @@ int CountWordsWithSameLetters(char* path, char* word){
     int readed_word_index = 0;
 
     while (readed_word[readed_word_index] != '\0'){
-      if (readed_word_letters_counter[readed_word_index] <= 'z') {
-        readed_word_letters_counter[0 + readed_word[readed_word_index]-'a'] = 1;
+      if (readed_word_letters_counter[readed_word_index] <= 'Z') {
+        readed_word_letters_counter[0 + readed_word[readed_word_index]-'A'] = 1;
       } else {
-        readed_word_letters_counter[0 + readed_word[readed_word_index] - 'A' + 26] = 1; 
+        std::cout << "small letter\n";
+        readed_word_letters_counter[0 + readed_word[readed_word_index] - 'a' + 26] = 1; 
       }
       readed_word_index++;
     }
