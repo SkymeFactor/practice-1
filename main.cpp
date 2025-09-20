@@ -88,7 +88,6 @@ int main(int argc, char** argv) {
 
   int counter = CountWordsWithSameLetters(arguments.path, arguments.word);
   if (counter == -1) {
-    std::cerr << "Invalid file path\n";
     return 2;
   }
 
