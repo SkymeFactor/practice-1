@@ -2,11 +2,13 @@
 #include <fstream>
 #include <iostream>
 
+// struct that contains path and word entered by user
 struct Correct {
   char* path = nullptr;
   char* word = nullptr;
 };
 
+// parse arguments
 void GetArguments(Correct* arguments, int amount_of_args, char** argv) {
   for (int i = 1; i < amount_of_args; ++i) {
     if (strcmp(argv[i-1], "--word") == 0) {
@@ -19,13 +21,16 @@ void GetArguments(Correct* arguments, int amount_of_args, char** argv) {
   }
 }
 
+// implement letter presence bitmap function
+// Function fills a 52-element array mapping each letter
+// to TRUE if present in word, FALSE otherwise
 void FillWordsLetters(bool* word_letters_counter, char* word) {
 
   int word_index = 0;
   while (word[word_index] != '\0') {
     if ('A' <= word[word_index] && word[word_index] <= 'Z') {
       word_letters_counter[0 + word[word_index] - 'A'] = true;
-    } else if ('a' <= word[word_index] && word[word_index] <= 'z'){
+    } else if ('a' <= word[word_index] && word[word_index] <= 'z') {
       word_letters_counter[0 + word[word_index] - 'a' + 26] = true;
     }
     word_index++;
@@ -33,8 +38,9 @@ void FillWordsLetters(bool* word_letters_counter, char* word) {
 
 }
 
+// count words, that has same letters as a word entered by user
 int CountWordsWithSameLetters(char* path, char* word) {
-  int good_elements = 0;
+  int good_elements = 0; // our answer
   std::ifstream file;
   file.open(path);
 
