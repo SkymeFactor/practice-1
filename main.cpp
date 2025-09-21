@@ -2,29 +2,53 @@
 #include <fstream>
 #include <cstring>
 
-int main(int argc, char** argv) {
-  if (!(argc == 5 && strcmp(argv[1], "--word") == 0 && strcmp(argv[3], "--file") == 0)) {
-    std::cout << "Wrong input format";
-    return 1;
+const int kBufferSize = 100;
+
+char* find_arg(int argc, char** argv, const char* arg) {
+  int pos = -1;
+
+  for (int i = 0; i < argc; i++) {
+    if (strcmp(argv[i], arg) == 0) {
+      if (pos == -1) {
+        pos = i + 1;
+      }
+    }
   }
 
-  char* input_word = argv[2];
-  char* filename = argv[4];
+  if (pos == -1 || pos == argc)
+    return nullptr;
+  return argv[pos];
+}
+
+int main(int argc, char** argv) {
+  char* input_word = find_arg(argc, argv, "--word");
+  char* filename = find_arg(argc, argv, "--file");
+
+  if (argc < 5) {
+    std::cout << "Too few arguments!\n";
+    return 1;
+  }
+  if (input_word == nullptr || filename == nullptr || strcmp(filename, "--word") == 0 
+    || strcmp(input_word, "--file") == 0) {
+    std::cout << "Wrong input format!\n";
+    return 2;
+  }
  
-  std::fstream fs;
-  fs.open(filename);
+  std::fstream fs(filename);
 
   int answer = 0;
-  char file_word[100];
+  char checked_word[kBufferSize];
 
-  while (fs >> file_word) {
+  while (fs >> checked_word) {
     bool fits = true;
+    bool letters['z' - 'a' + 1];
 
+    for (int i = 0; checked_word[i] != '\0'; i++) {
+      letters[checked_word[i] - 'a'] = true;
+    }
     for (int i = 0; input_word[i] != '\0'; i++) {
-      if (strchr(file_word, input_word[i]) == nullptr) {
+      if (letters[input_word[i] - 'a'] == 0)
         fits = false;
-        break;
-      }
     }
 
     if (fits) {
@@ -33,7 +57,6 @@ int main(int argc, char** argv) {
   }
 
   std::cout << answer << '\n';
-  fs.close();
 
   return 0;
 }
