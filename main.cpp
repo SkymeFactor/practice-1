@@ -54,7 +54,7 @@ int CountWordsWithSameLetters(const char* path, const char* word) {
 
   char new_word[kMaxWordLength] = {};
 
-  while (file >> new_word) {
+  while (file.getline(new_word, 33, ' ')) {
     bool new_word_letters_counter[kMappingArraySize] = {};
     FillWordsLetters(new_word_letters_counter, new_word);
 
