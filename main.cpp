@@ -1,10 +1,21 @@
 #include <iostream>
 #include <fstream>
+#include <cstring>
 
 int main(int argc, char* argv[]) {
   
-    char* mainWord = argv[2];
-    char* path = argv[4];
+    char* mainWord;
+    char* path;
+
+    for(int i = 0; i < argc - 1; i++) {
+        if(strcmp(argv[i], "--word") == 0) {
+            mainWord = argv[i + 1];
+        }
+
+        if(strcmp(argv[i], "--file") == 0) {
+            path = argv[i + 1];
+        }
+    }
 
     int length = 0;
     while (mainWord[length] != '\0') {
