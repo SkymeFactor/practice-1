@@ -1,0 +1,75 @@
+#include<iostream>
+#include<fstream>
+#include<cstring>
+int main(int argc, char** argv){
+    
+    int index_word = -1;
+    int index_path = -1;
+    int counter =0;
+    int last_ = 0;
+    bool check1 = true;
+    bool check2 = true;
+    std::cout<<argc<<std::endl;
+    for (int i = 1;i<argc;i++){
+        if (strcmp(argv[i], "--word") ==0 && i+1+1<=argc){
+            // std::cout<<strcmp(argv[i], "--word")<<std::endl;
+            index_word = i+1;
+        }
+        else if (strcmp(argv[i], "--file")==0 && i+1+1<=argc){
+            // std::cout<<strcmp(argv[i], "--file")<<std::endl;
+            index_path = i+1;
+        }
+    }
+    // std::cout<<index_path<<" "<< index_word<<std::endl;
+    if (index_path== -1 || index_word==-1){
+        std::cout<<"errorgg";
+    }
+    else{
+        // char path[sizeof(argv[4])];
+        // for (int i = 0;i<sizeof(argv[2]);i++){
+        //     word[i] = argv[2][i];
+        // }
+        // for (int i = 0;i<sizeof(argv[4]);i++){
+        //     path[i] = argv[4][i];
+        // }
+        std::ifstream file(argv[index_path]);
+        std::cout<<"opened"<<std::endl;
+        // char line[10000];
+        // while (std::getline(file,line)){
+        // }
+        while (file.eof()){
+            char n[1001] {0};
+            std::cout<<"YES"<<std::endl;
+            file.read(n,1000);
+            last_=0;
+            std::cout<<"read"<<std::endl;
+            for (int i = 0;i<1000 and i!='\0';i++){
+                if (n[i] == ' ' or n[i]=='\0'){
+                    check1 = true;
+                    std::cout<< "was"<<std::endl;
+                    for (int j = 0;j<sizeof(argv[index_word]);j++){
+                        check2 = false;
+                        for (int k = last_;k<i;k++){
+                            if (n[k] == argv[index_word][j]){
+                                check2 = true;
+                                break;
+                            }
+                        }
+                        if (check2 == false){
+                            check1 = false;
+                            break;
+                        }
+                    }
+                    last_ = i;
+                    if (check1){
+                        counter+=1;
+                    }
+                }
+            }
+        } 
+        std::cout<<counter;
+
+
+    }
+}
+
